@@ -41,10 +41,13 @@ $$('.steps li,.trust div,.faq details').forEach((el,i)=>el.style.transitionDelay
 
 /* scroll engine */
 const hs=$('#hs'),track=$('#track'),hsBar=$('#hsBar'),hsNum=$('#hsNum'),top=$('#top'),heroImg=$('.hero-img'),pars=$$('[data-par]');
+const barEl=$('#demoBar');let barOff=-1;
+function barOffset(){if(!barEl||barEl.hidden)return 0;const h=barEl.offsetHeight,b=barEl.getBoundingClientRect().bottom;return Math.max(0,Math.min(h,b))}
 let vw=innerWidth,vh=innerHeight,span=0,tick=false;
 function measure(){if(!hs)return;vw=innerWidth;vh=innerHeight;span=Math.max(0,track.offsetWidth-vw);hs.style.height=(span+vh)+'px'}
 function update(){
   tick=false;const y=scrollY;
+  const bo=barOffset();if(bo!==barOff){barOff=bo;top.style.top=bo+'px'}
   top.classList.toggle('solid',y>60||document.body.classList.contains('shop'));if(!hs)return;
   if(!RM&&y<vh*1.2)heroImg.style.transform=`translate3d(0,${y*.22}px,0)`;
   // statement words

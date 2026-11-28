@@ -20,10 +20,10 @@ body:not(.loading) .pre{transform:translateY(-101%)}
 @keyframes lt{to{opacity:1;transform:none}}
 .pre-line{display:block;height:1px;background:var(--cog);margin:18px auto 0;width:0;animation:ln 1.3s var(--ease) .4s forwards}
 @keyframes ln{to{width:140px}}
-.demo-bar{background:var(--cog);color:#150d07;text-align:center;font-size:12px;padding:5px 10px;font-weight:500;letter-spacing:.02em}
+.demo-bar{background:var(--cog);color:#150d07;display:flex;align-items:center;justify-content:center;height:30px;padding:0 12px;font-size:12px;line-height:1;font-weight:500;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* header */
 .top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;transition:background .4s,backdrop-filter .4s,transform .5s var(--ease)}
-.demo-bar:not([hidden])~.top{top:27px}
+.demo-bar:not([hidden])~.top{top:30px}
 .top.solid{background:rgba(13,9,6,.82);backdrop-filter:blur(14px)}
 .logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;letter-spacing:.3em;font-weight:500;direction:ltr;padding-left:.3em}
 .cart-btn,.menu-btn{background:none;border:0;position:relative;width:40px;height:40px;display:grid;place-items:center}
